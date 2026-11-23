@@ -8,7 +8,7 @@ Fields :
 
 ** id: id given by the computation procedure, unique within the BuildingEvolution dataset 
 
-** type : type of change identified (Appeared / Disappeared / Merged / Split / Stable / Recomposed )
+** type : type of change identified (Creation / Destruction / Merging / Split / Stability / Recomposition )
 
 ** IdBuildings2011 : list of identifiers of Buildings that participate to the evolution at time 2011
 
