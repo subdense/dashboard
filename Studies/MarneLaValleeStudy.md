@@ -9,30 +9,32 @@ Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallé
 * Transformation de bâtiments depuis 1945 qui existent encore sous une forme aujourd'hui
 * Evolution de la densité urbaine : selon un découpage, des données de population ou des données sur les bâtiments et leur usage 
   
-# Analyse des sources de données et outils 
+# Analyse des sources de données 
 
 * BDTopo : La BD Topo change au fil du temps et il n’est pas toujours aisé de comparer des éditions séparées de plusieurs années. Voici des pistes pour pouvoir adapter son jeu de donnée au mieux.
 
-  - Récupérer la bonne donnée : sur le site carte.gouv/géoplateforme (BD Topo Historique : https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO-HISTO de même que la BD Topo actuelle : https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO.), dans la section “Téléchargements et flux”, il faut cliquer sur l'icône , sélectionner la zone voulue à l’époque voulue et au format voulu (shapefile de préférence mais cela fonctionne avec tout il me semble) et télécharger les données correspondantes.
+  - Récupérer la bonne donnée : sur le site carte.gouv/géoplateforme ([BD Topo Historique](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO-HISTO) de même que la [BD Topo actuelle](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-TOPO).), dans la section “Téléchargements et flux”, il faut cliquer sur l'icône , sélectionner la zone voulue à l’époque voulue et au format voulu (shapefile de préférence mais cela fonctionne avec tout il me semble) et télécharger les données correspondantes.
 
   - Pour les éditions les plus anciennes de la BD Topo Historique, Il n’est pas toujours possible de sélectionner un département ⇒ Il faut télécharger la BD Topo sur l’ensemble du territoire (c’est assez lourd)
 
   - Si la zone d’étude est limitée, il est possible de découper les données de la BD Topo selon l’emprise de la zone d’étude pour limiter le volume de données traité (traitement QGIS à reprendre)
 
 
-
 * Différentiels BDTopo : Outils qui ressemble un peu à ce que l'on fait en plus simple : donne les bâtiments qui apparaissent ou disparaissent d'une édition trimestrielle à l'autre.
    - PB : Il semble qu'elle n'existe que depuis 2025 ==> Pourra se montrer très utile pour la cartographie du changement dans le futur mais est trop récente et ne représente donc pas un grand intérêt pour nous.
+ 
 
-* Photos aériennes, orthos photos, mosaïques : 
+* BDOrtho: Images aériennes avec une couverture tous les 5-6 ans de toute la France depuis 2000, images de résolution terrain de 20cm, orthorectifiées et géoréférencées par l'IGN. Il existe aussi une BDOrtho historique depuis 2000 qui est utilisable. On utilise l'algorithme Flair pour faire la classification du sol.
+
+
+* Images aériennes et historique: Il existe des campagnes de survol de la France depuis 1919. La France entière n’est cependant pas couverte, la résolution temporelle est très inégale et les images ne sont pas orthorectifiées ni géoréférencées. Il y a donc une étape de pré-traitement pour les géoréférencer avec l'algorithme Pompei de l'IGN. De plus, on a besoin d’images en couleur (RVB) pour pouvoir les classifier car il n'existe pour l'instant pas d'algorithme à l'IGN qui fasse de la classification d'images en noir et blanc: Donc la plupart deviennent inutilisables, les images en couleur apparaissent dans les années 80. Sur le campus: a partir de 1982 on a quelques photos en couleur mais pas forcément de bonne qualité (vignettage, couleur délavée, reflet du soleil...).
+
 
 * Cartes  :
 
-* Algorithme matching :
 
+* Population : [Insee](https://www.insee.fr/fr/information/2837787)
 
-
-* Population : https://www.insee.fr/fr/information/2837787
 
 # Outils
 
@@ -48,7 +50,7 @@ Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallé
   ( ⇒ Cette modification des champs attributaires est souvent nécessaires pour faire tourner l’algorithme mais peut se montrer très utiles pour mener une analyse plus poussée des changements qui ne se limite pas à la géométrie.)
  
 * Mise en place de l'algorithme :
-  - cloner le git https://github.com/subdense/matching sur son appareil.
+  - cloner le git [matching](https://github.com/subdense/matching) sur son appareil.
 
   - Pour lancer l’algorithme, il faut suivre le ReadMe mais cela ne se passe pas de la même façon selon l’environnement utilisé : 
     1) Windows : pour l’instant, passer par la Powershell Windows ne fonctionne pas. Il faut donc installer GitBash et lancer les lignes de codes indiquées depuis l’invite GitBash. Il est aussi possible d’utiliser une machine virtuelle sous Linux, ce qui est plus lourd mais cause moins de problèmes.
@@ -56,6 +58,75 @@ Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallé
        
   - Attention : il ne faut de plus pas oublier de mettre les données voulues dans la ligne de commande (changer les chemins d’accès des layer 1 et 2). De plus, la BD Topo n’est pas toujours rétrocompatible : la qualification des données change et les champs attributaires ne correspondent pas toujours d’une édition à l’autre. Il faut donc bien penser à modifier la section attributes et il faut parfois créer/modifier des champs dans la BD Topo pour forcer la correspondance entre éditions (Voir b) et c) de la section Difficultés).
 Il faut enfin penser à changer la mémoire attribuée au traitement des données pour l’adapter à la taille du jeu de donnée traité
+
+
+## Reconstruire les batiments à partir d'images aériennes
+
+Objectif : Utiliser des images aériennes géoréférencées (orthophotos) pour remplacer le manque, l'absence ou l'incomplétude de données dans les bases de données (BDTopo en France). Cette reconstruction des bâtiments se fait en 5 étapes:
+0. Analyse de la qualité des images aériennes
+1. Classification avec Flair-hub
+2. Création d'un masque binaire
+3. Segmentation pour vectoriser les bâtiments
+4. simplification de polygones et généralisation
+5. corrections manuelles par photo-interprétation et évaluation des résultats
+
+
+### 0. Analyse de la qualité des images aériennes
+Cette étape consiste à aller chercher quelles images on a en entrée, quelle sont leurs résolutions (spectrale, spatiale), quel est le type de photos et quelle est sa projection ? Ce sont des informations importantes pour la visualisation.
+L'algorithme Flair nécessite des images aériennes en couleur RVB et avec une très haute résolution de 20cm. L'algorithme fonctionnera avec de moins bonnes résolutions mais le résultat final sera moins précis.
+	
+Pour la BDOrtho actuelle (décembre 2026), il faut aller la chercher sur [cartes.gouv](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_BD-ORTHO) sur le département voulu avec le format .jp2. Il faut obligatoirement télécharger tous les fichiers 7z proposés puis les extraire avec 7-zip File Manager. On obtient des données au format .jp2 (raster) mais on ne va garder que les bonnes tuiles via QGIS. Une fois trouvées, on les fusionne et on obtient notre image finale.
+	
+Pour les images aériennes historique, on les trouve sur [Remonter le temps](https://remonterletemps.ign.fr/telecharger/) et sélectionner la mission correspondante. La méthode est décrite dans la partie "géoréférencer des images aériennes historiques avec Pompei".
+
+Remarque: Toutes les étapes suivantes sont inscrites dans [FLAIR-HUB2BF.md](https://github.com/subdense/dashboard/blob/master/Processes/FLAIR-HUB2BF.md)
+	
+### 1- Classification avec Flair-hub
+J'ai suivi les indications écrites sur ce pdf (version de décembre 2026) dans Git [INSTALL-FLAIR-HUB-MODEL.pdf](https://github.com/subdense/dashboard/blob/master/Processes/INSTALL-FLAIR-HUB-MODEL.pdf) et du depôt Git de l'IGN (version de décembre 2026): [FLAIR-HUB](https://github.com/IGNF/FLAIR-HUB/)
+/!\ Flairhub ne fonctionne qu'avec des images couleurs (en décembre 2026) et ne traite que des images géoréférencées ! 
+	
+	
+Les étapes 1 à 5 sont bien décrites.
+L'étape 6 nécessite le téléchargement d'un modèle de classification dans une collection de modèles déposés sur [flair-hub-models-land-cover-lc](https://huggingface.co/collections/IGNF/flair-hub-models-land-cover-lc) (lien de décembre 2026). En cliquant sur un des modèles, on peut voir quels sont ces caractéristiques.
+Une fois téléchargé, on le met dans "FLAIR-HUB/models"
+Ensuite, on peut mettre notre image dans un dossier data "FLAIR-HUB/data"
+/!\ Il est important d'avoir une image géoréférencée en entrée: parfois un .tfw est fourni avec, il contient le géoréférencement donc il faut le prendre aussi
+	
+L'étape 7 explique tous les paramètres modifiables dans "FLAIR-HUB/configs/config_zonal_detection.yaml" mais nous on va s'intéresser que à quelques uns:
+	- On modifie "output_path" et "output_name" pour mettre les chemins vers le dossier et le fichier de sortie
+	- On modifie "model_weights" en mettant le lien vers le modèle de classification
+	- Dans "use_gpu" mettre True si torch est installé pour que l'algorithme tourne plus vite
+	- Dans le bloc "Model Framework", on doit avoir uniquement "monotemp_arch: swin_small_patch4_window7_224-upernet" et "multitemp_model_ref_date: 05-15"
+	- On met True pour "AERIAL_RGBI" et False pour tous les autres car notre image est RGBI.
+	- Ensuite on modifie les paramètres "channels", "mean" et "std" selon les configurations du modèle de classification choisi.
+	- Enfin on met "save_predictions" à True pour avoir le résultat de la classification à la fin.
+Une fois que tous ses changements sont faits, on lance la commande "flairhub_zonal --config configs\config_zonal_detection.yaml”.
+Le résultat est une image au format .tif qu'on peut visualiser dans QGIS.
+	
+* Indications pour relancer flairhub une 2ème fois :
+	- ouvrir anaconda prompt
+	- aller dans le git déjà cloné : "cd D:\chemin\accès\FLAIR-HUB" 
+	- modifier les paramètres dans le .yaml : "FLAIR-HUB/configs/config_zonal_detection.yaml"
+	- activer flairhub : "conda activate flairhub"
+	- lancer la classification : "flairhub_zonal --config configs\config_zonal_detection.yaml" 
+	
+	
+### 2- Binarisation
+L'objectif est de sélectionner uniquement les bâtiments dans la classification (l'image .tif): mettre la valeur à 1 pour les bâtiments et 0 pour le reste.
+J'ai suivi ce processus : [ComputeBuildingBinarization.md](https://github.com/subdense/dashboard/blob/master/Processes/ComputeBuildingBinarization.md) qui explique très efficacement le méthode.
+/!\ Simplement il faut changer la version de QGIS si besoin dans le chemin du script
+	
+### 3- Vectorisation
+L'objectif est d'extraire les bâtiments du raster binaire et de les vectoriser (un bâtiment devient un objet).
+J'ai suivi ce processus : [ComputeBuildingSegmentation.md](https://github.com/subdense/dashboard/blob/master/Processes/ComputeBuildingSegmentation.md) qui est clair également: il suffit de lancer le script python qui est indiqué dans le .md et de la lancer en modifiant les paramètres d'entrer et de sortie.
+	
+### 4- Généralisation
+On va généraliser en filtrant les petits bâtiments (moins de 10m²) et en utilisant l'algorithme de Douglas-Peucker pour simplifier la géométrie des bâtiments. 
+J'ai suivi ce processus : [GeneralizationBuildingFootprins.md](https://github.com/subdense/dashboard/blob/master/Processes/GeneralizationBuildingFootprins.md)
+Le filtrage est exécuté dans QGIS avec la "sélection par attribut" sur la surface.
+Après avoir enregistré les entités sélectionnées, on exécute le script python fourni.
+	
+Cette dernière étape permet d'avoir les bâtiments de la zone voulue.
 
 
 
