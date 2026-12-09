@@ -21,8 +21,8 @@ Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallé
 
 
 
-* Différentiels BDTopo : Outils qui ressemble un peu à ce que l'on fait en plus simple : donne les bâtiments qui apparaissent d'un semestre à l'autre.
-    PB : Il semble qu'elle n'existe que depuis 2025 ==> Pourra se montrer très utile pour la cartographie du changement dans le futur mais est trop récente et ne représente donc pas un grand intérêt pour nous.
+* Différentiels BDTopo : Outils qui ressemble un peu à ce que l'on fait en plus simple : donne les bâtiments qui apparaissent ou disparaissent d'une édition trimestrielle à l'autre.
+   - PB : Il semble qu'elle n'existe que depuis 2025 ==> Pourra se montrer très utile pour la cartographie du changement dans le futur mais est trop récente et ne représente donc pas un grand intérêt pour nous.
 
 * Photos aériennes, orthos photos, mosaïques : 
 
