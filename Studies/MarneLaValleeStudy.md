@@ -3,13 +3,15 @@
 Projet d'initiation à la recherche dans le cadre du cycle ingénieur de Géodata Paris sur la cartographie du changement sur Marne la vallée de 1945 (environ) à nos jours.
 Le but est d'étudier des changements de bâtiments sur le campus Descartes de Marne-La-Vallée, en s'appuyant sur les méthodes reproductibles décrites sur ce git par des auteurs d'autres études qui ont produit des cartes de changements de bâtiments, et en les répliquant ou adaptant sur ce cas particulier. Le but est aussi de proposer une méthode elle-même reproductible et réplicable (suffisamment décrite). 
 
-Ces méthodes consistent à partir de l'étude de photos aériennes et de l'analyse de la BD TOPO, ////note BB: mettre ici résumé des processus décrits plus bas, ou alors juste les nommer, inclure aussi les réflexions sur le périmètre en disant que vous avez d'abord essayé de voir ce qui peut être produit en pensant que de premières cartes étaient utiles pour pouvoir reboucler vers un thématicien sur les focus à faire./////
+Ces méthodes consistent à partir de l'étude de photos aériennes et de l'analyse de la BD TOPO, 
+////note BB: mettre ici résumé des processus décrits plus bas, ou alors juste les nommer, inclure aussi les réflexions sur le périmètre en disant que vous avez d'abord essayé de voir ce qui peut être produit en pensant que de premières cartes étaient utiles pour pouvoir reboucler vers un thématicien sur les focus à faire./////
 
-## Identifier le périmètre, quels changements spécifiques cherche-t'on à détecter ou décrire 
+## Périmètre d'étude et changements observables
 
-* Construction de bâtiments lors du développement de la cité Descartes
-* Transformation de bâtiments depuis 1945 qui existent encore sous une forme aujourd'hui
-* Evolution de la densité urbaine : selon un découpage, des données de population ou des données sur les bâtiments et leur usage 
+* On voulait étudier la ville nouvelle de Marne-la-Vallée à l'est de Paris. Cet aménagement urbain fait suite à une politique du gouvernement français dans les années 1960 avec pour objectif de développer les banlieues pour éviter la concentration urbaine dans les grandes métropoles et notamment Paris. Cette zone étant étendue, nous avons, pour des raisons pratique (rapidité de traitement et espace de stockage), préféré nous concentrer sur une zone autour du campus Descartes de Champs-sur-Marne pour étudier la réplicabilité des processus déjà existants. Cette zone est particulièrement adaptée car elle évolue en permanence tout en ayant des zones historiques (le centre de Gournay-sur-Marne ou la Maison de l'étudiant).
+
+* Nous voulions observer dans un premier temps l'étalement urbain qui semble très visible sur le campus avec la création de nouveaux bâtiments assez fréquemment. En faisant ceci, nous pourrions avoir la possibilité de voir la transformation de certains d'entre eux, transformation de forme mais aussi d'usage. Enfin, on pourrait montrer ces premiers résultats à des thématiciens pour concentrer nos recherches sur un changement intéressant à observer dans la zone et dont nous n'avions pas connaissance.
+
   
 ## Analyse des sources de données 
 
@@ -32,13 +34,14 @@ Ces méthodes consistent à partir de l'étude de photos aériennes et de l'anal
 * Images aériennes et historique: Il existe des campagnes de survol de la France depuis 1919. La France entière n’est cependant pas couverte, la résolution temporelle est très inégale et les images ne sont pas orthorectifiées ni géoréférencées. Il y a donc une étape de pré-traitement pour les géoréférencer avec l'algorithme Pompei de l'IGN. De plus, on a besoin d’images en couleur (RVB) pour pouvoir les classifier car il n'existe pour l'instant pas d'algorithme à l'IGN qui fasse de la classification d'images en noir et blanc: Donc la plupart deviennent inutilisables, les images en couleur apparaissent dans les années 80. Sur le campus: a partir de 1982 on a quelques photos en couleur mais pas forcément de bonne qualité (vignettage, couleur délavée, reflet du soleil...).
 
 
-* Cartes  :
+* Cartes: En France, il existe de nombreuses cartes anciennes qui couvrent tout le territoire. Ces cartes peuvent être utiles notamment pour la représentation du bâtiment qui est un des élément central de ces cartes. Il s'agit alors de savoir si il est possible d'obtenir une base de données à partir de ces cartes anciennes. un travail de l'IGN à déjà été produit à ce sujet : [BDD à partir d'une carte ancienne](L2.0-3_Protocole_de_constitution_d_une_base_de_donnees_1960.pdf). Pour le moment, il est possible d'obtenir un état des lieux rapide mais peu précis avec un temps de traitement assez important et des problèmes récurrents de généralisation. 
+
 
 
 * Population : [Insee](https://www.insee.fr/fr/information/2837787)
 
 
-## Algortihme matching (BD Topo)
+## Détecter des changements de bâtiments entre différentes éditions de la BDTopo
 * Difficultés :
   - Attention entre 1949 et 1994, il n'y a pas de BD Topo donc cet algorithme ne fonctionne pas à ces dates là !
   - Depuis 1994, il existe la BD Topo historique qui recence les vieilles versions.
@@ -60,9 +63,10 @@ Ces méthodes consistent à partir de l'étude de photos aériennes et de l'anal
 Il faut enfin penser à changer la mémoire attribuée au traitement des données pour l’adapter à la taille du jeu de donnée traité
 
 
-## Reconstruire les batiments à partir d'images aériennes
+## Reconstruire les bâtiments à partir d'images aériennes RVB géoréférencées
 
 Objectif : Utiliser des images aériennes géoréférencées (orthophotos) pour remplacer le manque, l'absence ou l'incomplétude de données dans les bases de données (BDTopo en France). Cette reconstruction des bâtiments se fait en 5 étapes:
+
 0. Analyse de la qualité des images aériennes
 1. Classification avec Flair-hub
 2. Création d'un masque binaire
