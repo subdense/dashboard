@@ -5,7 +5,7 @@ Le but est d'étudier des changements de bâtiments sur le campus Descartes de M
 
 Ces méthodes consistent à partir de l'étude de photos aériennes et de l'analyse de la BD TOPO, .////note BB: ce serait bien ici de donner un résumé des processus décrits plus bas/////
 
-# Identification de changements spécifiques 
+# Identifier le périmètre, quels changements spécifiques cherche-t'on à détecter ou décrire 
 
 * Construction de bâtiments lors du développement de la cité Descartes
 * Transformation de bâtiments depuis 1945 qui existent encore sous une forme aujourd'hui
