@@ -23,22 +23,20 @@ Ces méthodes consistent à partir de l'étude de photos aériennes et de l'anal
 
   - Si la zone d’étude est limitée, il est possible de découper les données de la BD Topo selon l’emprise de la zone d’étude pour limiter le volume de données traité (traitement QGIS à reprendre)
 
-
 * Différentiels BDTopo : Outils qui ressemble un peu à ce que l'on fait en plus simple : donne les bâtiments qui apparaissent ou disparaissent d'une édition trimestrielle à l'autre.
    - PB : Il semble qu'elle n'existe que depuis 2025 ==> Pourra se montrer très utile pour la cartographie du changement dans le futur mais est trop récente et ne représente donc pas un grand intérêt pour nous.
- 
 
 * BDOrtho: Images aériennes avec une couverture tous les 5-6 ans de toute la France depuis 2000, images de résolution terrain de 20cm, orthorectifiées et géoréférencées par l'IGN. Il existe aussi une BDOrtho historique depuis 2000 qui est utilisable. On utilise l'algorithme Flair pour faire la classification du sol.
-
 
 * Images aériennes et historique: Il existe des campagnes de survol de la France depuis 1919. La France entière n’est cependant pas couverte, la résolution temporelle est très inégale et les images ne sont pas orthorectifiées ni géoréférencées. Il y a donc une étape de pré-traitement pour les géoréférencer avec l'algorithme Pompei de l'IGN. De plus, on a besoin d’images en couleur (RVB) pour pouvoir les classifier car il n'existe pour l'instant pas d'algorithme à l'IGN qui fasse de la classification d'images en noir et blanc: Donc la plupart deviennent inutilisables, les images en couleur apparaissent dans les années 80. Sur le campus: a partir de 1982 on a quelques photos en couleur mais pas forcément de bonne qualité (vignettage, couleur délavée, reflet du soleil...).
 
 
 * Cartes: En France, il existe de nombreuses cartes anciennes qui couvrent tout le territoire. Ces cartes peuvent être utiles notamment pour la représentation du bâtiment qui est un des élément central de ces cartes. Il s'agit alors de savoir si il est possible d'obtenir une base de données à partir de ces cartes anciennes. un travail de l'IGN à déjà été produit à ce sujet : [BDD à partir d'une carte ancienne](L2.0-3_Protocole_de_constitution_d_une_base_de_donnees_1960.pdf). Pour le moment, il est possible d'obtenir un état des lieux rapide mais peu précis avec un temps de traitement assez important et des problèmes récurrents de généralisation. 
 
-
-
 * Population : [Insee](https://www.insee.fr/fr/information/2837787)
+
+
+## Processus testés pour cette étude
 
 
 ## Détecter des changements de bâtiments entre différentes éditions de la BDTopo
