@@ -21,8 +21,8 @@ Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallé
 
 
 
-
-* Différentiels BDTopo : 
+* Différentiels BDTopo : Outils qui ressemble un peu à ce que l'on fait en plus simple : donne les bâtiments qui apparaissent d'un semestre à l'autre.
+    PB : Il semble qu'elle n'existe que depuis 2025 ==> Pourra se montrer très utile pour la cartographie du changement dans le futur mais est trop récente et ne représente donc pas un grand intérêt pour nous.
 
 * Photos aériennes, orthos photos, mosaïques : 
 
@@ -53,7 +53,7 @@ Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallé
   - Pour lancer l’algorithme, il faut suivre le ReadMe mais cela ne se passe pas de la même façon selon l’environnement utilisé : 
     1) Windows : pour l’instant, passer par la Powershell Windows ne fonctionne pas. Il faut donc installer GitBash et lancer les lignes de codes indiquées depuis l’invite GitBash. Il est aussi possible d’utiliser une machine virtuelle sous Linux, ce qui est plus lourd mais cause moins de problèmes.
     2) Linux : je n’ai pas essayé mais cela ne semble pas poser de problèmes
-    * Attention : il ne faut de plus pas oublier de mettre les données voulues dans la ligne de commande (changer les chemins d’accès des layer 1 et 2). De plus, la BD Topo n’est pas toujours rétrocompatible : la qualification des données change et les champs attributaires ne correspondent pas toujours d’une édition à l’autre. Il faut donc bien penser à modifier la section attributes et il faut parfois créer/modifier des champs dans la BD Topo pour forcer la correspondance entre éditions (voir * de l’étape 2).
+    Attention : il ne faut de plus pas oublier de mettre les données voulues dans la ligne de commande (changer les chemins d’accès des layer 1 et 2). De plus, la BD Topo n’est pas toujours rétrocompatible : la qualification des données change et les champs attributaires ne correspondent pas toujours d’une édition à l’autre. Il faut donc bien penser à modifier la section attributes et il faut parfois créer/modifier des champs dans la BD Topo pour forcer la correspondance entre éditions (Voir b) et c) de la section Difficultés).
 Il faut enfin penser à changer la mémoire attribuée au traitement des données pour l’adapter à la taille du jeu de donnée traité
 
 
