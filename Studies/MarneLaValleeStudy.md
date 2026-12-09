@@ -1,7 +1,9 @@
 # Marne La Vallée Study 
 
 Projet d'initiation à la recherche dans le cadre du cycle ingénieur de Géodata Paris sur la cartographie du changement sur Marne la vallée de 1945 (environ) à nos jours.
-Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallée à partir de l'étude de photos aériennes et de l'analyse de la BD TOPO.
+Le but est d'étudier des changements de bâtiments sur le campus Descartes de Marne-La-Vallée, en s'appuyant sur les méthodes reproductibles décrites sur ce git par des auteurs d'autres études qui ont produit des cartes de changements de bâtiments, et en les répliquant ou adaptant sur ce cas particulier. Le but est aussi de proposer une méthode elle-même reproductible et réplicable (suffisamment décrite). 
+
+Ces méthodes consistent à partir de l'étude de photos aériennes et de l'analyse de la BD TOPO, .////note BB: ce serait bien ici de donner un résumé des processus décrits plus bas/////
 
 # Identification de changements spécifiques 
 
