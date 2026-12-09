@@ -3,15 +3,15 @@
 Projet d'initiation à la recherche dans le cadre du cycle ingénieur de Géodata Paris sur la cartographie du changement sur Marne la vallée de 1945 (environ) à nos jours.
 Le but est d'étudier des changements de bâtiments sur le campus Descartes de Marne-La-Vallée, en s'appuyant sur les méthodes reproductibles décrites sur ce git par des auteurs d'autres études qui ont produit des cartes de changements de bâtiments, et en les répliquant ou adaptant sur ce cas particulier. Le but est aussi de proposer une méthode elle-même reproductible et réplicable (suffisamment décrite). 
 
-Ces méthodes consistent à partir de l'étude de photos aériennes et de l'analyse de la BD TOPO, .////note BB: ce serait bien ici de donner un résumé des processus décrits plus bas/////
+Ces méthodes consistent à partir de l'étude de photos aériennes et de l'analyse de la BD TOPO, ////note BB: mettre ici résumé des processus décrits plus bas, ou alors juste les nommer, inclure aussi les réflexions sur le périmètre en disant que vous avez d'abord essayé de voir ce qui peut être produit en pensant que de premières cartes étaient utiles pour pouvoir reboucler vers un thématicien sur les focus à faire./////
 
-# Identifier le périmètre, quels changements spécifiques cherche-t'on à détecter ou décrire 
+## Identifier le périmètre, quels changements spécifiques cherche-t'on à détecter ou décrire 
 
 * Construction de bâtiments lors du développement de la cité Descartes
 * Transformation de bâtiments depuis 1945 qui existent encore sous une forme aujourd'hui
 * Evolution de la densité urbaine : selon un découpage, des données de population ou des données sur les bâtiments et leur usage 
   
-# Analyse des sources de données 
+## Analyse des sources de données 
 
 * BDTopo : La BD Topo change au fil du temps et il n’est pas toujours aisé de comparer des éditions séparées de plusieurs années. Voici des pistes pour pouvoir adapter son jeu de donnée au mieux.
 
@@ -37,8 +37,6 @@ Ces méthodes consistent à partir de l'étude de photos aériennes et de l'anal
 
 * Population : [Insee](https://www.insee.fr/fr/information/2837787)
 
-
-# Outils
 
 ## Algortihme matching (BD Topo)
 * Difficultés :
