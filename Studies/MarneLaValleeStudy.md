@@ -22,9 +22,6 @@ Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallé
 
 
 
-  ( ⇒ Cette modification des champs attributaires est souvent nécessaires pour faire tourner l’algorithme mais peut se montrer très utiles pour mener une analyse plus poussée des changements qui ne se limite pas à la géométrie.)
-
-
 * Différentiels BDTopo : 
 
 * Photos aériennes, orthos photos, mosaïques : 
@@ -41,13 +38,14 @@ Analyse des changements de bâtiments sur le campus Descartes de Marne-La-Vallé
 
 ## Algortihme matching (BD Topo)
 * Difficultés :
+  - Attention entre 1949 et 1994, il n'y a pas de BD Topo donc cet algorithme ne fonctionne pas à ces dates là !
+  - Depuis 1994, il existe la BD Topo historique qui recence les vieilles versions.
   - L'algorithme matching compare les géométries mais il est possible (voir obligatoire) de lui donner un ou plusieurs champs de rattachement entre les BD Topo de 2 années différentes. Or celles-ci ne possèdent pas nécessairement les mêmes champs attributaires. Il faut donc les adapter à la main pour les faire correspondre. Nous utilisons QGIS pour cela.
     1) Si deux champs correspondent, il n’y a pas de changement à faire il suffit de noter le nom de ce champs dans la variable attributes du lanceur de l’algo.
     2) Si deux champs n’ont pas exactement le même nom (“NATURE” / “nature”, “altitude_min” / “Z_min”) mais ont des données qui ont similaires, il suffit de construire un nouveau champ (pour ne pas altérer les données de base) dans l’une des deux tables avec le nom du champ ciblé dans l’autre table. Pour cela, il faut ouvrir la calculatrice de champ, cocher “créer un nouveau champ” nommer ce champ avec le nom voulu et lui donner le type voulu (entier, réel,...). Ensuite,il faut écrire entre guillemet dans la console d’expression le champ de la table sélectionné. Ou alors, dans le menu d’expression grisé à droite, il suffit de double-cliquer sur le nom du champ voulu dans la section “Champs et Valeurs”. 
     3) Partie la plus compliqué, à continuer.
-
-  - Attention entre 1949 et 1994, il n'y a pas de BD Topo donc cet algorithme ne fonctionne pas à ces dates là !
-  - Depuis 1994, il existe la BD Topo historique qui recence les vieilles versions.
+   
+  ( ⇒ Cette modification des champs attributaires est souvent nécessaires pour faire tourner l’algorithme mais peut se montrer très utiles pour mener une analyse plus poussée des changements qui ne se limite pas à la géométrie.)
  
 * Mise en place de l'algorithme :
   - cloner le git https://github.com/subdense/matching sur son appareil.
