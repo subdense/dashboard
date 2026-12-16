@@ -131,5 +131,39 @@ Après avoir enregistré les entités sélectionnées, on exécute le script pyt
 Cette dernière étape permet d'avoir les bâtiments de la zone voulue.
 
 
+## Orthorectification et géoréférencement d'images aériennes anciennes avec Pompei
+
+Objectif: Orthorectifier des images aériennes historiques et les géoréférencer afin qu'elles soient utilisables par des algorithmes comme Flair par exemple.
+Pour exécuter ce programme, j'ai suivi ce dépôt GIT [Pompei](https://github.com/ignf/pompei) avec le pdf qui lui est associé [documentation_pompei.pdf](https://github.com/IGNF/Pompei/blob/main/documentation/Pompei.pdf). /!\La sélection des images anciennes se fait avec Pompei car il faut les missions entières. Il n'est pas nécessaire de choisir les images en avance.
+
+### Installation
+Elle est décrite pour plusieurs plateformes ce qui est pratique. Cependant pour Windows, le détail de l'installation de wsl n'est pas précisé.
+/!\L'algorithme nécessite plusieurs Go d'espace libre pour stocker les résultats (orthophotos et MNS).
+
+Dans une invite de commande:
+- on vérifie que wsl est installé : “wsl -l -v” et on installe docker desktop si besoin.
+- On installe Ubuntu: “wsl --install -d Ubuntu” avec un identifiant et mot de passe choisis.
+- On ouvre Docker Desktop puis dans paramètres/WSL integration on autorise et on choisit Ubuntu.
+- Ensuite on se positionne dans ubuntu: pour ouvrir ubuntu depuis le terminal: “wsl -d Ubuntu” puis “$ cd ~”.
+- On clone le git de pompei dans ubuntu puis on se place dedans “~$ cd ~/pompei”.
+- On peut ensuite suivre les consignes écrites dans la partie Linux du README.md.
+- /!\ Si on a un problème avec mamba, c’est que la nouvelle version n’est pas utilisée, on lance la commande “sed -i 's|RUN mamba init bash|RUN mamba shell init --shell bash --root-prefix /home/pompei/conda|' dockerfile” et on relance.
+
+### Récupération des images aériennes depuis Remonter le Temps
+- Pour obtenir toutes les missions on lance la commande:  “python scripts/get_data.py --outdir footprints”.
+- Dans QGIS, on ouvre le fichier footprints.geojson et on sélectionne l’identifiant de la mission voulue contenue dans “dataset_identifier”.
+- On télécharge le plan de vol (obligatoire) : python scripts/get_flight_plan.py --footprints_file chantiers/footprints.geojson --id "ID_CHANTIER_A_CHANGER" --outdir chantiers/essai.
+- On obtient un images.geojson qu’on ouvre dans QGIS et on sélectionne les images sur la zone voulue qu’on enregistre comme “chantiers/essai/selection.shp”.
+- on récupère ensuite les images avec : “python scripts/get_images.py --selection chantiers/essai/selection.shp --id ID_CHANTIER_A_CHANGER --outdir chantiers/essai --epsg 2154”
+
+### Lancement de l'algorithme
+- Avant de lancer, il faut créer une clé API, pour cela, on créé un compte sur OpenTopography.org puis on demande une clé API dans notre espace personnel.
+- on lance “read -rsp "Clé OpenTopography : " K; echo” avec la clé puis “printf 'OpenTopo_key=%s\n' "$K" > scripts/api_key.env; unset K”
+- on lance obligatoirement: “sh visualize_flight_plan.sh travail/essai/ta.xml 0”
+- puis on lance pompei: “sh pompei.sh travail/essai3/ta.xml 8 1 0 0 wms a 0 1 0 12 0” avec les paramètres indiqués dans le pdf.
+
+Je n'ai pas réussi à faire fonctionner l'algorithme pour deux raisons: le manque de place qui arrétait l'algorithme au milieu et le élange dans les emplacements de stockage des données: Qu'est ce qui est sur le C:, sur le D:, sur Ubuntu ? C'était pas clair et demandait de naviguer via le terminal pour retrouver un fichier
+
+
 
 # jeux produits, descriptif projet QGIS  
