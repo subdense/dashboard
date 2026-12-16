@@ -35,6 +35,9 @@ Ces méthodes consistent à partir de l'étude de photos aériennes et de l'anal
 
 * Population : [Insee](https://www.insee.fr/fr/information/2837787)
 
+* Cadastre : les données de batiments dans le cadastre, on peut récupérer différentes dates
+
+* Différentiels MNS
 
 ## Processus testés pour cette étude
 
