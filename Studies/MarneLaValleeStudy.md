@@ -182,5 +182,5 @@ Je n'ai pas réussi à faire fonctionner l'algorithme pour deux raisons: le manq
 # jeux produits, descriptif projet QGIS  
 
 ![Cartographie du changement sur la cité Descartes (1994-2026)](https://github.com/subdense/dashboard/blob/master/Data/CartoChangement_1994-2026.png)
-   (Cette carte correspond aux changements entre 1994 et 2026)
+
 ![Cartographie du changement sur la cité Descartes (2003-2026)](https://github.com/subdense/dashboard/blob/master/Data/CartoChangement_2003-2026.png)
